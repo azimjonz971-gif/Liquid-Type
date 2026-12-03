@@ -1,56 +1,149 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 
-const TEXTS = {
-  easy: [
-    "The sun is shining and the day is beautiful. Take a deep breath and enjoy every moment of life.",
-    "Practice makes progress. Every small step brings you closer to your dreams.",
-    "Good things take time. Stay focused and believe in yourself.",
-    "The quick brown fox jumps over the lazy dog.",
-    "Today is a perfect day to learn something new."
-  ],
-  medium: [
-    "Technology is best when it brings people together and creates opportunities for everyone.",
-    "Creativity is intelligence having fun. Great ideas often begin with a simple question.",
-    "The future belongs to those who believe in the beauty of their dreams.",
-    "Success is not final, failure is not fatal. It is the courage to continue that counts."
-  ],
-  hard: [
-    "Modern interfaces combine sophisticated typography, responsive layouts, and carefully crafted interactions.",
-    "function calculateSpeed(characters, elapsed) { return Math.round(characters / 5 / (elapsed / 60)); }",
-    "Design is not just what it looks like and feels like. Design is how it works.",
-    "const creativity = innovation + curiosity; while (learning) { improve(); repeat(); }"
-  ]
+const TEXT_BANK = {
+  en: {
+    easy: [
+      "The sun is shining and the day is beautiful. Take a deep breath and enjoy every moment of life.",
+      "Practice makes progress. Every small step brings you closer to your dreams.",
+      "Good things take time. Stay focused and believe in yourself.",
+      "The quick brown fox jumps over the lazy dog.",
+      "Today is a perfect day to learn something new."
+    ],
+    medium: [
+      "Technology is best when it brings people together and creates opportunities for everyone.",
+      "Creativity is intelligence having fun. Great ideas often begin with a simple question.",
+      "The future belongs to those who believe in the beauty of their dreams.",
+      "Success is not final, failure is not fatal. It is the courage to continue that counts."
+    ],
+    hard: [
+      "Modern interfaces combine sophisticated typography, responsive layouts, and carefully crafted interactions.",
+      "function calculateSpeed(characters, elapsed) { return Math.round(characters / 5 / (elapsed / 60)); }",
+      "Design is not just what it looks like and feels like. Design is how it works.",
+      "const creativity = innovation + curiosity; while (learning) { improve(); repeat(); }"
+    ],
+    words: [
+      "flow", "speed", "focus", "rhythm", "liquid", "future", "design", "keyboard",
+      "modern", "clean", "energy", "create", "build", "learn", "master", "pixel",
+      "code", "logic", "cloud", "system", "dream", "bright", "smooth", "smart",
+      "vision", "power", "swift", "light", "silent", "deep", "pure", "spark"
+    ]
+  },
+  uz: {
+    easy: [
+      "Bugun havo juda chiroyli va quyoshli. Har bir daqiqadan unumli foydalaning.",
+      "Mashq qilish mahoratga olib boradi. Har bir kichik qadam katta natija beradi.",
+      "Yaxshi narsalar vaqt talab qiladi. Diqqatni jamlang va o‘zingizga ishoning.",
+      "Bilim olish hech qachon kech emas. Har kuni yangi narsa o‘rganing.",
+      "Tez va xatosiz yozish doimiy mashq orqali shakllanadi."
+    ],
+    medium: [
+      "Texnologiya odamlarni birlashtirganda va hamma uchun yangi imkoniyatlar yaratganda eng foydali bo‘ladi.",
+      "Katta g‘oyalar ko‘pincha oddiy savoldan boshlanadi va sabr bilan haqiqatga aylanadi.",
+      "Kelajak o‘z orzularining go‘zalligiga ishongan va harakat qilgan insonlarga tegishli.",
+      "Muvaffaqiyat bu yakun emas, mag‘lubiyat esa halokat emas. Eng muhimi davom etishdir."
+    ],
+    hard: [
+      "Zamonaviy veb-interfeyslar chiroyli tipografiya, moslashuvchan dizayn va tezkor animatsiyalarni birlashtiradi.",
+      "Dasturlashda toza kod yozish va murakkab muammolarni oddiy yechimlar bilan hal qilish juda muhim.",
+      "Har bir klaviatura zarbasi aniqlik, ritm va yuqori tezlik sari tashlangan muhim qadamdir.",
+      "Mukammallikka erishish uchun avval xatolarni kamaytirish, so‘ngra tezlikni oshirish kerak."
+    ],
+    words: [
+      "tezlik", "aniqlik", "harakat", "kelajak", "bilim", "dastur", "dizayn", "klaviatura",
+      "maqsad", "natija", "fokus", "ritm", "oyna", "yorug", "kuch", "goya",
+      "ishonch", "sabr", "yutuq", "tizim", "ekran", "tovush", "osmon", "quyosh",
+      "ilm", "hunarmand", "ijod", "fikr", "qadam", "yangi", "toza", "erkin"
+    ]
+  },
+  ru: {
+    easy: [
+      "Солнце ярко светит, и день прекрасен. Сделайте глубокий вдох и наслаждайтесь моментом.",
+      "Практика ведет к прогрессу. Каждый маленький шаг приближает вас к вашей мечте.",
+      "Хорошие вещи требуют времени. Сохраняйте фокус и верьте в себя.",
+      "Сегодня отличный день, чтобы научиться чему-то новому и полезному.",
+      "Скорость печати растет, когда вы сначала учитесь печатать без ошибок."
+    ],
+    medium: [
+      "Технологии лучше всего работают тогда, когда объединяют людей и открывают новые возможности.",
+      "Творчество — это интеллект, который получает удовольствие от поиска новых идей.",
+      "Будущее принадлежит тем, кто верит в красоту своей мечты и действует каждый день.",
+      "Успех не окончателен, неудача не фатальна. Важно лишь мужество продолжать путь."
+    ],
+    hard: [
+      "Современные интерфейсы сочетают продуманную типографику, адаптивность и плавные микроанимации.",
+      "Чистый и понятный код помогает быстрее развивать проекты и избегать сложных ошибок.",
+      "Каждое нажатие клавиши формирует мышечную память, устойчивый ритм и высокую точность.",
+      "Настоящее мастерство приходит тогда, когда скорость и спокойствие работают вместе."
+    ],
+    words: [
+      "скорость", "точность", "фокус", "ритм", "поток", "дизайн", "клавиша", "экран",
+      "будущее", "мечта", "логика", "система", "свет", "тишина", "опыт", "знание",
+      "проект", "идея", "шаг", "успех", "время", "энергия", "чистый", "умный",
+      "стиль", "звук", "город", "ветер", "звезда", "сила", "путь", "мир"
+    ]
+  }
 };
 
-const KEYS = [
-  "1234567890",
-  "QWERTYUIOP",
-  "ASDFGHJKL",
-  "ZXCVBNM"
-];
+const KEYBOARD_LAYOUTS = {
+  en: ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
+  uz: ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
+  ru: ["1234567890", "ЙЦУКЕНГШЩЗХЪ", "ФЫВАПРОЛДЖЭ", "ЯЧСМИТЬБЮ"]
+};
 
 function formatTime(s) {
-  return "00:" + String(s).padStart(2, "0");
+  const mins = Math.floor(s / 60);
+  const secs = s % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
-function getRandomText(level) {
-  const list = TEXTS[level];
+function generateText(lang, mode, level, customText) {
+  if (mode === "custom" && customText.trim().length > 0) {
+    return customText.trim();
+  }
+  if (mode === "words") {
+    const pool = TEXT_BANK[lang].words;
+    const count = level === "easy" ? 20 : level === "medium" ? 35 : 50;
+    const result = [];
+    for (let i = 0; i < count; i++) {
+      result.push(pool[Math.floor(Math.random() * pool.length)]);
+    }
+    return result.join(" ");
+  }
+  const list = TEXT_BANK[lang][level];
   return list[Math.floor(Math.random() * list.length)];
 }
 
 export default function App() {
+  const [lang, setLang] = useState("en");
+  const [mode, setMode] = useState("quotes");
   const [level, setLevel] = useState("easy");
   const [duration, setDuration] = useState(60);
   const [remaining, setRemaining] = useState(60);
-  const [text, setText] = useState(() => getRandomText("easy"));
+  const [soundOn, setSoundOn] = useState(true);
+  const [customText, setCustomText] = useState("");
+  const [showCustomModal, setShowCustomModal] = useState(false);
+  const [customDraft, setCustomDraft] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const [text, setText] = useState(() => generateText("en", "quotes", "easy", ""));
   const [typed, setTyped] = useState("");
   const [started, setStarted] = useState(false);
   const [finished, setFinished] = useState(false);
   const [activeKey, setActiveKey] = useState(null);
+
   const [best, setBest] = useState(() => Number(localStorage.getItem("liquidBest") || 0));
   const [sessions, setSessions] = useState(() => Number(localStorage.getItem("liquidSessions") || 0));
+  const [recentHistory, setRecentHistory] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("liquidHistory") || "[]");
+    } catch {
+      return [];
+    }
+  });
+
   const [finalStats, setFinalStats] = useState({
     wpm: 0,
+    rawWpm: 0,
     accuracy: 100,
     errors: 0,
     characters: 0,
@@ -58,6 +151,7 @@ export default function App() {
   });
 
   const inputRef = useRef(null);
+  const audioCtxRef = useRef(null);
   const startTimeRef = useRef(0);
   const timerIntervalRef = useRef(null);
   const finishedRef = useRef(false);
@@ -79,15 +173,47 @@ export default function App() {
     };
   }, []);
 
+  const playClickSound = useCallback(
+    (isError = false) => {
+      if (!soundOn) return;
+      try {
+        if (!audioCtxRef.current) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtxRef.current = new AudioContextClass();
+        }
+        const ctx = audioCtxRef.current;
+        if (ctx.state === "suspended") ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = isError ? "sawtooth" : "triangle";
+        osc.frequency.setValueAtTime(isError ? 160 : 520 + Math.random() * 80, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(isError ? 90 : 140, ctx.currentTime + 0.035);
+
+        gain.gain.setValueAtTime(isError ? 0.06 : 0.045, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.04);
+      } catch {
+        // Ignore audio errors if blocked
+      }
+    },
+    [soundOn]
+  );
+
   let errors = 0;
   for (let i = 0; i < typed.length; i++) {
     if (typed[i] !== text[i]) errors++;
   }
 
   const elapsedNow = started ? Math.max((Date.now() - startTimeRef.current) / 1000, 0.1) : 0;
-  const wpm = elapsedNow ? Math.round(typed.length / 5 / (elapsedNow / 60)) : 0;
+  const correctChars = Math.max(0, typed.length - errors);
+  const wpm = elapsedNow ? Math.round(correctChars / 5 / (elapsedNow / 60)) : 0;
   const accuracy = typed.length
-    ? Math.max(0, Math.round(((typed.length - errors) / typed.length) * 100))
+    ? Math.max(0, Math.round((correctChars / typed.length) * 100))
     : 100;
 
   const finishSession = useCallback(() => {
@@ -107,9 +233,11 @@ export default function App() {
     }
 
     const elapsed = Math.max((Date.now() - startTimeRef.current) / 1000, 1);
-    const finalWpm = Math.round(currentTyped.length / 5 / (elapsed / 60));
+    const validChars = Math.max(0, currentTyped.length - currentErrors);
+    const finalWpm = Math.round(validChars / 5 / (elapsed / 60));
+    const rawWpm = Math.round(currentTyped.length / 5 / (elapsed / 60));
     const finalAccuracy = currentTyped.length
-      ? Math.max(0, Math.round(((currentTyped.length - currentErrors) / currentTyped.length) * 100))
+      ? Math.max(0, Math.round((validChars / currentTyped.length) * 100))
       : 100;
 
     setBest((prevBest) => {
@@ -124,25 +252,42 @@ export default function App() {
       return nextSessions;
     });
 
+    const newEntry = {
+      id: Date.now(),
+      wpm: finalWpm,
+      accuracy: finalAccuracy,
+      lang: lang.toUpperCase(),
+      mode,
+      date: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    };
+
+    setRecentHistory((prev) => {
+      const updated = [newEntry, ...prev].slice(0, 5);
+      localStorage.setItem("liquidHistory", JSON.stringify(updated));
+      return updated;
+    });
+
     setFinalStats({
       wpm: finalWpm,
+      rawWpm,
       accuracy: finalAccuracy,
       errors: currentErrors,
       characters: currentTyped.length,
-      duration: currentDuration
+      duration: Math.round(elapsed)
     });
-  }, [text]);
+  }, [text, lang, mode]);
 
   const restart = useCallback(
-    (nextLevel = level, nextDuration = duration) => {
+    (nextLang = lang, nextMode = mode, nextLevel = level, nextDuration = duration, nextCustom = customText) => {
       clearInterval(timerIntervalRef.current);
-      const nextText = getRandomText(nextLevel);
+      const nextText = generateText(nextLang, nextMode, nextLevel, nextCustom);
       setText(nextText);
       setTyped("");
       typedRef.current = "";
       setRemaining(nextDuration);
       setStarted(false);
       setFinished(false);
+      setCopied(false);
       finishedRef.current = false;
       startTimeRef.current = 0;
       if (inputRef.current) {
@@ -150,16 +295,16 @@ export default function App() {
         inputRef.current.focus();
       }
     },
-    [level, duration]
+    [lang, mode, level, duration, customText]
   );
 
   useEffect(() => {
-    restart(level, duration);
+    restart(lang, mode, level, duration, customText);
     return () => clearInterval(timerIntervalRef.current);
   }, []);
 
   function handleTyping(e) {
-    if (finishedRef.current) return;
+    if (finishedRef.current || showCustomModal) return;
     let value = e.target.value;
 
     if (!started && value.length > 0) {
@@ -183,6 +328,14 @@ export default function App() {
       e.target.value = value;
     }
 
+    if (value.length > typed.length) {
+      const lastIndex = value.length - 1;
+      const isWrong = value[lastIndex] !== text[lastIndex];
+      playClickSound(isWrong);
+    } else if (value.length < typed.length) {
+      playClickSound(false);
+    }
+
     setTyped(value);
     typedRef.current = value;
 
@@ -193,6 +346,14 @@ export default function App() {
 
   useEffect(() => {
     function onKeyDown(e) {
+      if (showCustomModal) return;
+
+      if (e.key === "Tab" || e.key === "Escape") {
+        e.preventDefault();
+        restart();
+        return;
+      }
+
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key.length === 1 || e.key === "Backspace") {
         if (!finishedRef.current && inputRef.current) {
@@ -213,19 +374,50 @@ export default function App() {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("keyup", onKeyUp);
     };
-  }, []);
+  }, [restart, showCustomModal]);
+
+  function handleSelectLang(newLang) {
+    setLang(newLang);
+    restart(newLang, mode, level, duration, customText);
+  }
+
+  function handleSelectMode(newMode) {
+    if (newMode === "custom") {
+      setCustomDraft(customText);
+      setShowCustomModal(true);
+      return;
+    }
+    setMode(newMode);
+    restart(lang, newMode, level, duration, customText);
+  }
+
+  function handleSaveCustom() {
+    if (!customDraft.trim()) return;
+    setCustomText(customDraft.trim());
+    setMode("custom");
+    setShowCustomModal(false);
+    restart(lang, "custom", level, duration, customDraft.trim());
+  }
 
   function handleSelectLevel(newLevel) {
     setLevel(newLevel);
-    restart(newLevel, duration);
+    restart(lang, mode, newLevel, duration, customText);
   }
 
   function handleSelectDuration(newDuration) {
     setDuration(newDuration);
-    restart(level, newDuration);
+    restart(lang, mode, level, newDuration, customText);
+  }
+
+  function copyResult() {
+    const summary = `liquid.type — ${finalStats.wpm} WPM | ${finalStats.accuracy}% accuracy (${lang.toUpperCase()})`;
+    navigator.clipboard?.writeText(summary);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   }
 
   const progressPercent = duration > 0 ? (remaining / duration) * 100 : 100;
+  const activeKeysLayout = KEYBOARD_LAYOUTS[lang] || KEYBOARD_LAYOUTS.en;
 
   return (
     <>
@@ -252,11 +444,22 @@ export default function App() {
         }
         button {font:inherit;cursor:pointer;color:inherit}
         .app {max-width:1100px;margin:auto;padding:35px 25px 60px}
-        header {display:flex;justify-content:space-between;align-items:center;margin-bottom:65px}
+        header {display:flex;justify-content:space-between;align-items:center;margin-bottom:55px;gap:12px}
         .logo {font-size:23px;font-weight:800;letter-spacing:-1.3px}
         .logo span {color:var(--blue)}
+        .header-actions {display:flex;align-items:center;gap:12px}
         .header-right {color:var(--muted);font-size:12px;letter-spacing:2px}
-        .hero {text-align:center;margin-bottom:45px}
+        .sound-btn {
+          background:rgba(255,255,255,.05);
+          border:1px solid var(--border);
+          color:var(--text);
+          padding:7px 13px;
+          border-radius:10px;
+          font-size:11px;
+          transition:.2s;
+        }
+        .sound-btn:hover {border-color:var(--blue)}
+        .hero {text-align:center;margin-bottom:40px}
         .eyebrow {font-size:11px;color:var(--blue);letter-spacing:3px;font-weight:700}
         h1 {font-size:clamp(42px,7vw,75px);letter-spacing:-5px;margin:15px 0 12px;font-weight:800}
         h1 span {background:linear-gradient(100deg,#fff,#a2aaff,#b8a0ff);background-clip:text;color:transparent}
@@ -270,19 +473,20 @@ export default function App() {
           box-shadow:0 20px 70px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04);
         }
         .controls {
-          display:flex;justify-content:center;gap:12px;
+          display:flex;justify-content:center;gap:10px;
           flex-wrap:wrap;margin-bottom:25px;
         }
         .control-group {
-          display:flex;gap:5px;padding:5px;
+          display:flex;gap:4px;padding:5px;
           background:rgba(255,255,255,.045);
           border:1px solid var(--border);border-radius:13px;
         }
         .control-btn {
           border:0;background:transparent;color:var(--muted);
-          padding:10px 17px;border-radius:9px;font-size:12px;
+          padding:9px 14px;border-radius:9px;font-size:12px;
           transition:.2s;
         }
+        .control-btn:disabled {opacity:.4;cursor:not-allowed}
         .control-btn.active {
           color:white;background:rgba(139,156,255,.2);
           box-shadow:inset 0 0 0 1px rgba(139,156,255,.2);
@@ -305,6 +509,7 @@ export default function App() {
           font-size:clamp(19px,3vw,26px);line-height:1.95;
           letter-spacing:.3px;color:#777b8d;
           min-height:145px;overflow-wrap:anywhere;
+          user-select:none;
         }
         .char {position:relative}
         .char.correct {color:#f5f5fa}
@@ -312,6 +517,13 @@ export default function App() {
         .char.current {border-bottom:2px solid #a4b0ff}
         .test-actions {display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:10px}
         .hint {color:var(--muted);font-size:11px}
+        .kbd-badge {
+          background:rgba(255,255,255,.08);
+          padding:2px 6px;
+          border-radius:5px;
+          color:#d3d6e8;
+          font-size:10px;
+        }
         .primary {
           border:0;padding:13px 24px;border-radius:13px;
           background:linear-gradient(120deg,#8498ff,#a58bff);
@@ -320,6 +532,17 @@ export default function App() {
           transition:.2s;
         }
         .primary:hover {transform:translateY(-2px);filter:brightness(1.1)}
+        .secondary {
+          border:1px solid var(--border);
+          padding:13px 20px;
+          border-radius:13px;
+          background:rgba(255,255,255,.05);
+          color:#fff;
+          font-weight:600;
+          font-size:12px;
+          transition:.2s;
+        }
+        .secondary:hover {background:rgba(255,255,255,.1)}
         .keyboard {padding:25px;margin-bottom:20px}
         .keyboard-title {font-size:10px;color:var(--muted);letter-spacing:2px;text-align:center;margin-bottom:20px}
         .key-row {display:flex;justify-content:center;gap:6px;margin-bottom:7px}
@@ -349,13 +572,38 @@ export default function App() {
         .result h2 {font-size:28px;letter-spacing:-1px}
         .result-speed {font-size:65px;font-weight:800;color:#a3adff;margin:15px}
         .result-details {color:var(--muted);font-size:13px;line-height:2}
+        .result-btns {display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
         .history {padding:24px;margin-top:20px}
-        .history h3 {font-size:14px}
-        .history-row {display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}
+        .history h3 {font-size:14px;margin-top:0}
+        .history h4 {font-size:12px;color:var(--muted);margin:18px 0 8px;font-weight:600}
+        .history-row {display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}
+        .history-row:last-child {border-bottom:0}
         .history-row strong {color:white}
+        .modal-backdrop {
+          position:fixed;inset:0;background:rgba(4,5,10,.78);
+          backdrop-filter:blur(10px);
+          display:flex;align-items:center;justify-content:center;
+          padding:20px;z-index:50;
+        }
+        .modal-box {
+          width:100%;max-width:520px;padding:28px;
+          background:#11131f;border:1px solid var(--border);
+          border-radius:22px;box-shadow:0 25px 80px rgba(0,0,0,.5);
+        }
+        .modal-box h3 {margin:0 0 10px;font-size:18px}
+        .modal-box p {margin:0 0 15px;font-size:12px;color:var(--muted)}
+        .modal-textarea {
+          width:100%;min-height:130px;padding:14px;
+          border-radius:14px;border:1px solid var(--border);
+          background:rgba(255,255,255,.04);color:var(--text);
+          font:inherit;font-size:14px;resize:vertical;outline:none;
+        }
+        .modal-textarea:focus {border-color:var(--blue)}
+        .modal-actions {display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
         @media(max-width:650px) {
           .app {padding:22px 13px}
-          header {margin-bottom:45px}
+          header {margin-bottom:38px}
+          .header-right {display:none}
           h1 {letter-spacing:-3px}
           .stats {grid-template-columns:repeat(2,1fr)}
           .stat {padding:15px}
@@ -363,17 +611,26 @@ export default function App() {
           .test {padding:20px}
           .keyboard {padding:13px 5px}
           .key-row {gap:3px;margin-bottom:6px}
-          .key {width:clamp(19px,7vw,38px);height:37px;font-size:9px}
+          .key {width:clamp(17px,6.3vw,36px);height:37px;font-size:9px}
           .key.space {width:180px}
           .hint {display:none}
-          .control-btn {padding:10px 12px}
+          .control-btn {padding:8px 10px;font-size:11px}
         }
       `}</style>
 
       <div className="app">
         <header>
           <div className="logo">liquid<span>.</span>type</div>
-          <div className="header-right">TYPING EXPERIENCE</div>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="sound-btn"
+              onClick={() => setSoundOn((prev) => !prev)}
+            >
+              {soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF"}
+            </button>
+            <div className="header-right">TYPING EXPERIENCE</div>
+          </div>
         </header>
 
         <section className="hero">
@@ -383,26 +640,60 @@ export default function App() {
         </section>
 
         <div className="controls">
+          <div className="control-group" id="languages">
+            {[
+              { id: "en", label: "EN" },
+              { id: "uz", label: "UZ" },
+              { id: "ru", label: "RU" }
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`control-btn ${lang === item.id ? "active" : ""}`}
+                onClick={() => handleSelectLang(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="control-group" id="modes">
+            {[
+              { id: "quotes", label: "Quotes" },
+              { id: "words", label: "Words" },
+              { id: "custom", label: "Custom" }
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`control-btn ${mode === item.id ? "active" : ""}`}
+                onClick={() => handleSelectMode(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
           <div className="control-group" id="levels">
             {["easy", "medium", "hard"].map((lvl) => (
               <button
                 key={lvl}
                 type="button"
-                className={`control-btn ${level === lvl ? "active" : ""}`}
-                data-level={lvl}
+                disabled={mode === "custom"}
+                className={`control-btn ${level === lvl && mode !== "custom" ? "active" : ""}`}
                 onClick={() => handleSelectLevel(lvl)}
               >
                 {lvl.charAt(0).toUpperCase() + lvl.slice(1)}
               </button>
             ))}
           </div>
+
           <div className="control-group" id="durations">
             {[15, 30, 60, 120].map((t) => (
               <button
                 key={t}
                 type="button"
                 className={`control-btn ${duration === t ? "active" : ""}`}
-                data-time={t}
                 onClick={() => handleSelectDuration(t)}
               >
                 {t}s
@@ -439,7 +730,9 @@ export default function App() {
             }}
           >
             <div className="test-top">
-              <div className="test-label">YOUR TYPING SESSION</div>
+              <div className="test-label">
+                YOUR TYPING SESSION · {lang.toUpperCase()} · {mode.toUpperCase()}
+              </div>
               <div className="timer" id="timer">{formatTime(remaining)}</div>
             </div>
             <div className="progress">
@@ -469,7 +762,9 @@ export default function App() {
               onChange={handleTyping}
             />
             <div className="test-actions">
-              <div className="hint">Start typing to begin your session</div>
+              <div className="hint">
+                Start typing to begin · Press <span className="kbd-badge">Tab</span> to restart
+              </div>
               <button
                 type="button"
                 className="primary"
@@ -491,22 +786,27 @@ export default function App() {
               <span id="finalWpm">{finalStats.wpm}</span> <small style={{ fontSize: "15px" }}>WPM</small>
             </div>
             <div className="result-details" id="finalDetails">
+              Raw speed: {finalStats.rawWpm} WPM<br />
               Accuracy: {finalStats.accuracy}%<br />
               Errors: {finalStats.errors}<br />
               Characters: {finalStats.characters}<br />
-              Duration: {finalStats.duration} seconds
+              Time spent: {finalStats.duration} seconds
             </div>
-            <br />
-            <button type="button" className="primary" onClick={() => restart()}>
-              Try again →
-            </button>
+            <div className="result-btns">
+              <button type="button" className="primary" onClick={() => restart()}>
+                Try again →
+              </button>
+              <button type="button" className="secondary" onClick={copyResult}>
+                {copied ? "✓ Copied!" : "Copy result"}
+              </button>
+            </div>
           </div>
         )}
 
         <div className="glass keyboard">
-          <div className="keyboard-title">VIRTUAL KEYBOARD</div>
+          <div className="keyboard-title">VIRTUAL KEYBOARD ({lang.toUpperCase()})</div>
           <div id="keyboard">
-            {KEYS.map((row, i) => (
+            {activeKeysLayout.map((row, i) => (
               <div key={i} className="key-row">
                 {row.split("").map((k) => {
                   const kLower = k.toLowerCase();
@@ -545,10 +845,54 @@ export default function App() {
               <strong id="sessions">{sessions}</strong>
             </div>
           </div>
+
+          {recentHistory.length > 0 && (
+            <>
+              <h4>Recent sessions</h4>
+              {recentHistory.map((item) => (
+                <div key={item.id} className="history-row">
+                  <span>
+                    {item.lang} · {item.mode} · {item.date}
+                  </span>
+                  <strong>
+                    {item.wpm} WPM ({item.accuracy}%)
+                  </strong>
+                </div>
+              ))}
+            </>
+          )}
         </div>
 
         <div className="footer">Designed for focus. Crafted for speed. ✦</div>
       </div>
+
+      {showCustomModal && (
+        <div className="modal-backdrop" onClick={() => setShowCustomModal(false)}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+            <h3>Custom Text</h3>
+            <p>O‘zingiz mashq qilmoqchi bo‘lgan matnni kiriting:</p>
+            <textarea
+              className="modal-textarea"
+              value={customDraft}
+              onChange={(e) => setCustomDraft(e.target.value)}
+              placeholder="Matnni shu yerga yozing yoki joylashtiring..."
+              autoFocus
+            />
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => setShowCustomModal(false)}
+              >
+                Cancel
+              </button>
+              <button type="button" className="primary" onClick={handleSaveCustom}>
+                Start Practice →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
