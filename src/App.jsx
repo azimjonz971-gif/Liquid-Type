@@ -16,10 +16,10 @@ const TEXT_BANK = {
       "Success is not final, failure is not fatal. It is the courage to continue that counts."
     ],
     hard: [
-      "Modern interfaces combine sophisticated typography, responsive layouts, and carefully crafted interactions.",
-      "function calculateSpeed(characters, elapsed) { return Math.round(characters / 5 / (elapsed / 60)); }",
-      "Design is not just what it looks like and feels like. Design is how it works.",
-      "const creativity = innovation + curiosity; while (learning) { improve(); repeat(); }"
+      "Developing real mastery in any discipline requires patience, consistent daily effort, and the willingness to learn from every single mistake along the journey toward excellence.",
+      "When you focus completely on accuracy first, your fingers naturally build strong muscle memory, allowing your typing speed to increase effortlessly without unnecessary tension or errors.",
+      "Great achievements rarely happen overnight because meaningful progress is built through quiet dedication, clear thinking, and steady improvement over weeks and months of practice.",
+      "Modern digital craftsmanship depends on attention to small details, thoughtful design decisions, and the discipline to refine your work until every part feels smooth and effortless."
     ],
     words: [
       "flow", "speed", "focus", "rhythm", "liquid", "future", "design", "keyboard",
@@ -43,10 +43,10 @@ const TEXT_BANK = {
       "Muvaffaqiyat bu yakun emas, mag‘lubiyat esa halokat emas. Eng muhimi davom etishdir."
     ],
     hard: [
-      "Zamonaviy veb-interfeyslar chiroyli tipografiya, moslashuvchan dizayn va tezkor animatsiyalarni birlashtiradi.",
-      "Dasturlashda toza kod yozish va murakkab muammolarni oddiy yechimlar bilan hal qilish juda muhim.",
-      "Har bir klaviatura zarbasi aniqlik, ritm va yuqori tezlik sari tashlangan muhim qadamdir.",
-      "Mukammallikka erishish uchun avval xatolarni kamaytirish, so‘ngra tezlikni oshirish kerak."
+      "Har qanday sohada haqiqiy mahoratga erishish uchun sabr, kundalik intizom va har bir xatodan to‘g‘ri xulosa chiqarib, to‘xtamasdan oldinga intilish talab etiladi.",
+      "Avval har bir harfni aniq va xatosiz yozishga e’tibor qaratsangiz, barmoqlaringiz tabiiy ravishda harakatlarni eslab qoladi va tezligingiz o‘z-o‘zidan oshib boradi.",
+      "Katta yutuqlar hech qachon bir kechada paydo bo‘lmaydi, chunki mustahkam natija uzoq vaqt davomida qilingan tinimsiz mehnat va chuqur diqqat evaziga quriladi.",
+      "Zamonaviy dunyoda o‘z ustida muntazam ishlaydigan, yangi bilimlarni tez o‘zlashtiradigan va boshlagan ishini oxiriga yetkazadigan insonlar doimo muvaffaqiyatga erishadi."
     ],
     words: [
       "tezlik", "aniqlik", "harakat", "kelajak", "bilim", "dastur", "dizayn", "klaviatura",
@@ -70,10 +70,10 @@ const TEXT_BANK = {
       "Успех не окончателен, неудача не фатальна. Важно лишь мужество продолжать путь."
     ],
     hard: [
-      "Современные интерфейсы сочетают продуманную типографику, адаптивность и плавные микроанимации.",
-      "Чистый и понятный код помогает быстрее развивать проекты и избегать сложных ошибок.",
-      "Каждое нажатие клавиши формирует мышечную память, устойчивый ритм и высокую точность.",
-      "Настоящее мастерство приходит тогда, когда скорость и спокойствие работают вместе."
+      "Настоящее мастерство в любом деле формируется благодаря терпению, ежедневной практике и умению спокойно исправлять свои ошибки на пути к высокому результату.",
+      "Когда вы сначала уделяете внимание точности каждого нажатия, пальцы постепенно запоминают расположение клавиш, и высокая скорость приходит легко и без лишнего напряжения.",
+      "Большие достижения редко случаются за один день, потому что уверенный прогресс строится из регулярной работы, ясного мышления и постоянного стремления становиться лучше.",
+      "В современном мире ценятся люди, которые умеют глубоко концентрироваться на задаче, быстро осваивать новые навыки и доводить начатые проекты до идеального состояния."
     ],
     words: [
       "скорость", "точность", "фокус", "ритм", "поток", "дизайн", "клавиша", "экран",
